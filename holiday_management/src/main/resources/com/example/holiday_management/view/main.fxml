@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.holiday_management.controller.MainController"
+            stylesheets="@style.css"
+            style="-fx-background-color: #f8f9fa;">
+
+    <left>
+        <VBox spacing="5" prefWidth="260" style="-fx-background-color: #2c3e50; -fx-padding: 20 10 20 10;">
+            <Label text="HOLIDAY CRM" style="-fx-text-fill: #3498db; -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 0 0 20 10;"/>
+
+            <Button fx:id="btnOrders" text="📦  Заказы" onAction="#handleShowOrdersTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+            <Button fx:id="btnEvents" text="🎉  Мероприятия" onAction="#handleShowEventsTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+            <Button fx:id="btnClients" text="👥  Клиенты" onAction="#handleShowClientsTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+            <Button fx:id="btnEmployees" text="👔  Сотрудники" onAction="#handleShowEmployeesTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+            <Button fx:id="btnFeedback" text="💬  Сообщения" onAction="#handleShowFeedbackTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+            <Button fx:id="btnSchedule" text="📅  График работы" onAction="#handleShowScheduleTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+            <Button fx:id="btnMySchedule" text="📆  Мой график" onAction="#handleShowMyScheduleTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+            <Button fx:id="btnReports" text="📊  Отчеты" onAction="#handleShowReportsTab" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #ecf0f1; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10; -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Separator opacity="0.2"/>
+
+            <Label fx:id="currentUserLabel" text="Пользователь" wrapText="true" minHeight="-Infinity" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px; -fx-padding: 10 10 20 10; -fx-font-weight: bold;"/>
+            <Button text="🚪 Выйти из системы" onAction="#handleLogout" maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: #e74c3c; -fx-alignment: CENTER_LEFT; -fx-font-size: 13px; -fx-padding: 10 10 20 10; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: transparent; -fx-background: #ffffff; -fx-border-color: transparent;">
+
+            <VBox style="-fx-padding: 20;">
+                <HBox alignment="CENTER_LEFT" style="-fx-padding: 0 0 20 0;">
+                    <VBox>
+                        <Label text="Панель управления" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Label text="Система мониторинга праздничного агентства" style="-fx-text-fill: #7f8c8d; -fx-font-size: 13px;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <HBox spacing="10" alignment="CENTER">
+                        <Circle radius="5" fill="#2ecc71"/>
+                        <Label text="Подключено к базе данных" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                    </HBox>
+                </HBox>
+
+                <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS"
+                         style="-fx-tab-max-height: 0; -fx-tab-min-height: 0; -fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);">
+                    <Tab fx:id="myScheduleTab" text="Мой график">
+                        <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: #f4f7f6;">
+                            <Label text="Мои предстоящие мероприятия" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                            <Separator/>
+                            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                                <VBox fx:id="myScheduleContainer" spacing="15" style="-fx-padding: 5;"/>
+                            </ScrollPane>
+                        </VBox>
+                    </Tab>
+                    <Tab fx:id="ordersTab" text="Заказы">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Button text="+ Создать новый заказ" onAction="#handleAddOrder"
+                                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+                                <Label text="(Для редактирования/отмены нажмите правой кнопкой мыши по строке)" textFill="#7f8c8d" style="-fx-padding: 5 0 0 10;"/>
+                            </HBox>
+
+                            <TableView fx:id="orderTable" VBox.vgrow="ALWAYS" style="-fx-background-radius: 5; -fx-border-color: #ecf0f1;">
+                                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                <columns>
+                                    <TableColumn text="Клиент" fx:id="clientCol"/>
+                                    <TableColumn text="Мероприятие" fx:id="eventCol"/>
+                                    <TableColumn text="Дата и Время" fx:id="dateCol"/>
+                                    <TableColumn text="Статус" fx:id="statusCol"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <Tab fx:id="eventsTab" text="Мероприятия">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Button text="+ Добавить программу" fx:id="btnAddEvent" onAction="#handleAddEvent" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                                <Label text="(Для редактирования/удаления нажмите правой кнопкой мыши по карточке)" fx:id="eventsHintLabel" textFill="#7f8c8d" style="-fx-padding: 5 0 0 10;"/>
+                            </HBox>
+
+                            <FlowPane hgap="20" vgap="15" alignment="CENTER_LEFT" style="-fx-background-color: #fdfdfd; -fx-padding: 15; -fx-background-radius: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 8;">
+
+                                <VBox spacing="5">
+                                    <Label text="🔍 Поиск по названию:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                    <TextField fx:id="searchEventField" promptText="Квест, шоу..." prefWidth="200" style="-fx-pref-height: 35; -fx-font-size: 13px;"/>
+                                </VBox>
+
+                                <VBox spacing="5">
+                                    <Label text="👶 Возраст:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                    <ComboBox fx:id="filterAgeCombo" prefWidth="120" promptText="Любой" style="-fx-pref-height: 35; -fx-font-size: 13px;"/>
+                                </VBox>
+
+                                <VBox spacing="5">
+                                    <Label text="💰 Цена до (руб):" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                    <TextField fx:id="filterPriceField" promptText="Макс. цена" prefWidth="120" style="-fx-pref-height: 35; -fx-font-size: 13px;"/>
+                                </VBox>
+
+                                <VBox alignment="BOTTOM_LEFT" style="-fx-padding: 0 0 0 10;">
+                                    <Button text="🔄 Сбросить фильтры" onAction="#handleResetEventFilters"
+                                            style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 20; -fx-background-radius: 5; -fx-cursor: hand; -fx-pref-height: 35;"/>
+                                </VBox>
+
+                            </FlowPane>
+
+                            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                                <FlowPane fx:id="eventsContainer" hgap="20" vgap="20"/>
+                            </ScrollPane>
+                        </VBox>
+                    </Tab>
+
+                    <Tab fx:id="clientsTab" text="Клиенты">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Button text="+ Добавить клиента" onAction="#handleAddClient" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+                                <Label text="(Для редактирования/удаления нажмите правой кнопкой мыши по строке)" textFill="#7f8c8d" style="-fx-padding: 5 0 0 10;"/>
+                            </HBox>
+                            <TableView fx:id="clientTable" VBox.vgrow="ALWAYS" style="-fx-background-radius: 5; -fx-border-color: #ecf0f1;">
+                                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                <columns>
+                                    <TableColumn text="ФИО" fx:id="clientNameCol"/>
+                                    <TableColumn text="Телефон" fx:id="clientPhoneCol"/>
+                                    <TableColumn text="Email" fx:id="clientEmailCol"/>
+                                    <TableColumn text="Логин" fx:id="clientLoginCol"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <Tab fx:id="employeesTab" text="Сотрудники">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Button text="+ Новый сотрудник" onAction="#handleAddEmployee" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;"/>
+                                <Label text="(Для редактирования/удаления нажмите правой кнопкой мыши по строке)" textFill="#7f8c8d" style="-fx-padding: 5 0 0 10;"/>
+                            </HBox>
+                            <TableView fx:id="employeeTable" VBox.vgrow="ALWAYS" style="-fx-background-radius: 5; -fx-border-color: #ecf0f1;">
+                                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                <columns>
+                                    <TableColumn text="ФИО" fx:id="empNameCol"/>
+                                    <TableColumn text="Должность" fx:id="empPosCol"/>
+                                    <TableColumn text="Телефон" fx:id="empPhoneCol"/>
+                                    <TableColumn text="Email" fx:id="empEmailCol"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <Tab fx:id="feedbackTab" text="Сообщения">
+                        <HBox spacing="15" style="-fx-padding: 20;">
+                            <VBox spacing="10" prefWidth="350" style="-fx-background-color: #fdfdfd; -fx-border-color: #bdc3c7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 15;">
+                                <Label text="Входящие сообщения" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                                    <VBox fx:id="feedbackListContainer" spacing="10"/>
+                                </ScrollPane>
+                            </VBox>
+                            <VBox spacing="15" HBox.hgrow="ALWAYS" style="-fx-background-color: #fdfdfd; -fx-border-color: #bdc3c7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 25;">
+                                <Label fx:id="fbClientNameLabel" text="Выберите сообщение из списка" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                <Label fx:id="fbDateLabel" text="" style="-fx-text-fill: #7f8c8d;"/>
+                                <TextArea fx:id="fbMessageArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS" style="-fx-font-size: 14px; -fx-background-color: #f9f9f9; -fx-border-color: transparent;"/>
+                                <Separator/>
+                                <Label text="Ваш ответ клиенту:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                <TextArea fx:id="fbReplyArea" prefRowCount="4" wrapText="true" promptText="Напишите ответ..."/>
+                                <HBox alignment="CENTER_RIGHT">
+                                    <Button text="Отправить ответ" onAction="#handleSendReply" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-padding: 10 25; -fx-background-radius: 5;"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </Tab>
+
+                    <Tab fx:id="scheduleTab" text="График работы">
+                        <HBox spacing="15" style="-fx-padding: 20;">
+                            <VBox spacing="10" prefWidth="380" minWidth="340" fx:id="assignStaffBox" style="-fx-background-color: #fdfdfd; -fx-border-color: #bdc3c7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 15;">
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label text="Мероприятия" minWidth="-Infinity" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="✨ Авто-распределение" onAction="#handleAutoAssign" minWidth="-Infinity" style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 15; -fx-padding: 5 15; -fx-cursor: hand;"/>
+                                </HBox>
+                                <Label text="Назначьте команду на предстоящие праздники:" wrapText="true" minHeight="-Infinity" style="-fx-text-fill: #7f8c8d;"/>
+
+                                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                                    <VBox fx:id="scheduleOrdersContainer" spacing="10"/>
+                                </ScrollPane>
+                            </VBox>
+
+                            <VBox spacing="15" HBox.hgrow="ALWAYS" style="-fx-background-color: #fdfdfd; -fx-border-color: #bdc3c7; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 25;">
+                                <Label fx:id="schedOrderTitleLabel" text="Выберите заказ слева..." wrapText="true" minHeight="-Infinity" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                <Label fx:id="schedOrderInfoLabel" text="" wrapText="true" minHeight="-Infinity" style="-fx-text-fill: #e67e22; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+
+                                <Separator/>
+                                <Label text="Назначенная команда:" minWidth="-Infinity" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                <FlowPane fx:id="assignedStaffContainer" hgap="10" vgap="10" VBox.vgrow="ALWAYS"/>
+
+                                <Separator/>
+                                <Label text="Добавить сотрудника:" minWidth="-Infinity" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                    <ComboBox fx:id="availableStaffCombo" maxWidth="Infinity" HBox.hgrow="ALWAYS" promptText="Выберите сотрудника..." style="-fx-pref-height: 40;"/>
+                                    <Button text="Назначить" onAction="#handleAssignStaff" minWidth="-Infinity" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+                    </Tab>
+
+                    <Tab fx:id="reportsTab" text="Аналитика и Отчеты">
+                        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: transparent;">
+
+                            <Tab text="Доходы и Популярность">
+                                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                                    <VBox spacing="15" style="-fx-padding: 20;">
+                                        <FlowPane hgap="20" vgap="15" alignment="CENTER_LEFT" style="-fx-background-color: #fdfdfd; -fx-padding: 15; -fx-background-radius: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 8;">
+                                            <VBox spacing="5">
+                                                <Label text="📅 Период с:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                                <DatePicker fx:id="revStartDate" prefWidth="130" style="-fx-pref-height: 35;"/>
+                                            </VBox>
+                                            <VBox spacing="5">
+                                                <Label text="по:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                                <DatePicker fx:id="revEndDate" prefWidth="130" style="-fx-pref-height: 35;"/>
+                                            </VBox>
+                                            <VBox spacing="5">
+                                                <Label text="📊 Группировка:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                                <ComboBox fx:id="revGroupCombo" prefWidth="130" promptText="Месяц" style="-fx-pref-height: 35;"/>
+                                            </VBox>
+                                            <VBox alignment="BOTTOM_LEFT" style="-fx-padding: 0 0 0 10;">
+                                                <Button text="🔄 Сбросить" onAction="#handleResetRevFilters" style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 15; -fx-background-radius: 5; -fx-cursor: hand; -fx-pref-height: 35;"/>
+                                            </VBox>
+                                            <VBox alignment="BOTTOM_LEFT" style="-fx-padding: 0 0 0 10;">
+                                                <Button text="📥 Экспорт в Excel" onAction="#exportStatisticsToCSV" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 15; -fx-background-radius: 5; -fx-cursor: hand; -fx-pref-height: 35;"/>
+                                            </VBox>
+                                        </FlowPane>
+
+                                        <HBox spacing="15" prefHeight="280" minHeight="280">
+                                            <VBox style="-fx-background-color: #fdfdfd; -fx-padding: 10; -fx-border-color: #bdc3c7; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                                                <Label text="По программам" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                                                <PieChart fx:id="popularityChart" VBox.vgrow="ALWAYS" legendSide="BOTTOM"/>
+                                            </VBox>
+
+                                            <VBox style="-fx-background-color: #fdfdfd; -fx-padding: 10; -fx-border-color: #bdc3c7; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                                                <Label text="По возрасту" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                                                <PieChart fx:id="ageChart" VBox.vgrow="ALWAYS" legendSide="BOTTOM"/>
+                                            </VBox>
+
+                                            <VBox style="-fx-background-color: #fdfdfd; -fx-padding: 10; -fx-border-color: #bdc3c7; -fx-border-radius: 8;" HBox.hgrow="ALWAYS" prefWidth="350">
+                                                <Label text="Динамика заказов" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                                                <javafx.scene.chart.BarChart fx:id="monthChart" VBox.vgrow="ALWAYS" legendVisible="false">
+                                                    <xAxis><javafx.scene.chart.CategoryAxis fx:id="monthAxis" label="Период"/></xAxis>
+                                                    <yAxis><javafx.scene.chart.NumberAxis label="Кол-во"/></yAxis>
+                                                </javafx.scene.chart.BarChart>
+                                            </VBox>
+                                        </HBox>
+
+                                        <TableView fx:id="revenueTable" VBox.vgrow="ALWAYS" minHeight="400" prefHeight="450" style="-fx-font-size: 14px; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+                                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                            <columns>
+                                                <TableColumn fx:id="revEventCol" text="Программа"/>
+                                                <TableColumn fx:id="revAgeCol" text="Возраст"/>
+                                                <TableColumn fx:id="revPriceCol" text="Стоимость"/>
+                                                <TableColumn fx:id="revCountCol" text="Кол-во заказов"/>
+                                                <TableColumn fx:id="revIncomeCol" text="Общая выручка (руб.)"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                </ScrollPane>
+                            </Tab>
+
+                            <Tab text="Занятость сотрудников">
+                                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                                    <VBox spacing="15" style="-fx-padding: 20;">
+                                        <FlowPane hgap="20" vgap="15" alignment="CENTER_LEFT" style="-fx-background-color: #fdfdfd; -fx-padding: 15; -fx-background-radius: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 8;">
+                                            <VBox spacing="5">
+                                                <Label text="👤 Сотрудник:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                                <ComboBox fx:id="staffReportCombo" prefWidth="200" promptText="Все сотрудники" style="-fx-pref-height: 35;"/>
+                                            </VBox>
+                                            <VBox spacing="5">
+                                                <Label text="📅 С:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                                <DatePicker fx:id="staffStartDate" prefWidth="130" style="-fx-pref-height: 35;"/>
+                                            </VBox>
+                                            <VBox spacing="5">
+                                                <Label text="По:" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-font-size: 12px;"/>
+                                                <DatePicker fx:id="staffEndDate" prefWidth="130" style="-fx-pref-height: 35;"/>
+                                            </VBox>
+                                            <VBox alignment="BOTTOM_LEFT" style="-fx-padding: 0 0 0 10;">
+                                                <Button text="🔄 Сбросить" onAction="#handleResetStaffFilters" style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 0 15; -fx-background-radius: 5; -fx-cursor: hand; -fx-pref-height: 35;"/>
+                                            </VBox>
+                                        </FlowPane>
+
+                                        <HBox spacing="15" prefHeight="280" minHeight="280">
+                                            <VBox style="-fx-background-color: #fdfdfd; -fx-padding: 10; -fx-border-color: #bdc3c7; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                                                <Label text="Общая нагрузка команды" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                                                <PieChart fx:id="staffPieChart" VBox.vgrow="ALWAYS" legendSide="BOTTOM"/>
+                                            </VBox>
+                                            <VBox style="-fx-background-color: #fdfdfd; -fx-padding: 10; -fx-border-color: #bdc3c7; -fx-border-radius: 8;" HBox.hgrow="ALWAYS">
+                                                <Label text="Программы сотрудника" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                                                <PieChart fx:id="staffPersonalPieChart" VBox.vgrow="ALWAYS" legendSide="BOTTOM"/>
+                                            </VBox>
+                                            <VBox style="-fx-background-color: #fdfdfd; -fx-padding: 10; -fx-border-color: #bdc3c7; -fx-border-radius: 8;" HBox.hgrow="ALWAYS" prefWidth="350">
+                                                <Label text="Динамика занятости" style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                                                <javafx.scene.chart.BarChart fx:id="staffBarChart" VBox.vgrow="ALWAYS" legendVisible="false">
+                                                    <xAxis><javafx.scene.chart.CategoryAxis label="Период"/></xAxis>
+                                                    <yAxis><javafx.scene.chart.NumberAxis label="Кол-во участий"/></yAxis>
+                                                </javafx.scene.chart.BarChart>
+                                            </VBox>
+                                        </HBox>
+
+                                        <TableView fx:id="staffReportTable" VBox.vgrow="ALWAYS" minHeight="400" prefHeight="450" style="-fx-font-size: 14px; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+                                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                            <columns>
+                                                <TableColumn fx:id="srDateCol" text="Дата и Время"/>
+                                                <TableColumn fx:id="srEmpCol" text="Сотрудник"/>
+                                                <TableColumn fx:id="srRoleCol" text="Роль на мероприятии"/>
+                                                <TableColumn fx:id="srEventCol" text="Программа"/>
+                                                <TableColumn fx:id="srStatusCol" text="Статус заказа"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                </ScrollPane>
+                            </Tab>
+
+                        </TabPane>
+                    </Tab>
+
+                </TabPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <right>
+        <VBox prefWidth="280" spacing="15" style="-fx-background-color: #ffffff; -fx-padding: 20; -fx-border-color: #ecf0f1; -fx-border-width: 0 0 0 1;">
+            <Label text="УВЕДОМЛЕНИЯ" style="-fx-font-weight: bold; -fx-text-fill: #e74c3c; -fx-letter-spacing: 1px;"/>
+            <ListView fx:id="notificationList" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-border-color: transparent;"/>
+
+            <Separator/>
+            <VBox spacing="10" style="-fx-background-color: #f1f8ff; -fx-padding: 15; -fx-background-radius: 10;">
+                <Label text="Подсказка дня" style="-fx-font-weight: bold; -fx-text-fill: #2980b9;"/>
+                <Label text="Проверьте график сотрудников на выходные, ожидается наплыв заказов!" wrapText="true" style="-fx-font-size: 12px;"/>
+            </VBox>
+        </VBox>
+    </right>
+</BorderPane>

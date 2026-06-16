@@ -1,0 +1,8 @@
+/* Скрываем заголовки только у главного TabPane, чтобы не сломать вкладки внутри отчетов */
+#mainTabPane > .tab-header-area {
+    visibility: hidden;
+    -fx-max-height: 0;
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-padding: 0;
+}

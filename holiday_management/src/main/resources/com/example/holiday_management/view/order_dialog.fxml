@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #fdfdfd;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.holiday_management.controller.OrderDialogController">
+    <VBox spacing="15" style="-fx-padding: 25; -fx-background-color: #fdfdfd;">
+
+        <Label text="Карточка заказа" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 0 0 10 0;"/>
+
+        <VBox spacing="5">
+            <Label text="Клиент *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+            <ComboBox fx:id="clientCombo" promptText="Выберите клиента..." maxWidth="Infinity" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Программа мероприятия *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+            <ComboBox fx:id="eventCombo" promptText="Выберите программу..." maxWidth="Infinity" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <HBox spacing="15">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Дата проведения *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                <DatePicker fx:id="datePicker" maxWidth="Infinity" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Время (ЧЧ:ММ) *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                <TextField fx:id="timeField" promptText="14:00" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="15">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Кол-во участников *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                <TextField fx:id="participantsField" promptText="Например: 10" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Статус *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                <ComboBox fx:id="statusCombo" maxWidth="Infinity" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 15 0 0 0;">
+            <Button text="Отмена" onAction="#handleCancel" style="-fx-background-color: #ecf0f1; -fx-text-fill: #2c3e50; -fx-pref-height: 40; -fx-pref-width: 100; -fx-cursor: hand;"/>
+            <Button text="Сохранить" onAction="#handleSave" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-height: 40; -fx-pref-width: 120; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

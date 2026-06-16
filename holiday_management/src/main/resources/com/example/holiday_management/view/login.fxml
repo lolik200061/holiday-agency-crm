@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.example.holiday_management.controller.LoginController"
+          style="-fx-background-color: #ffffff;">
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+        <ColumnConstraints percentWidth="50" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+
+    <VBox fx:id="leftPane" alignment="CENTER" GridPane.columnIndex="0">
+        <ImageView fx:id="logoImage" preserveRatio="true" fitWidth="600">
+            <image>
+                <Image url="@/logotype.png"/>
+            </image>
+        </ImageView>
+    </VBox>
+
+    <VBox alignment="CENTER" GridPane.columnIndex="1"
+          style="-fx-background-color: #2c3e50; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 20, 0, -5, 0);">
+
+        <VBox alignment="CENTER" spacing="30.0" maxWidth="400">
+
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="ВХОД В СИСТЕМУ" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-letter-spacing: 2px;"/>
+                <Label text="Добро пожаловать в рабочую среду" style="-fx-font-size: 14px; -fx-text-fill: #bdc3c7;"/>
+            </VBox>
+
+            <VBox spacing="20" maxWidth="350">
+                <VBox spacing="8">
+                    <Label text="ЛОГИН" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #95a5a6;"/>
+                    <TextField fx:id="loginField" promptText="Введите логин"
+                               style="-fx-pref-height: 45; -fx-background-radius: 4; -fx-border-color: #455a64; -fx-border-radius: 4; -fx-background-color: #34495e; -fx-text-fill: white; -fx-font-size: 15px;"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="ПАРОЛЬ" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #95a5a6;"/>
+                    <PasswordField fx:id="passwordField" promptText="Введите пароль"
+                                   style="-fx-pref-height: 45; -fx-background-radius: 4; -fx-border-color: #455a64; -fx-border-radius: 4; -fx-background-color: #34495e; -fx-text-fill: white; -fx-font-size: 15px;"/>
+                </VBox>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="20" style="-fx-padding: 15 0 0 0;" maxWidth="350">
+                <Button text="АВТОРИЗОВАТЬСЯ" onAction="#handleLogin" maxWidth="Infinity" defaultButton="true"
+                        style="-fx-pref-height: 50; -fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 4; -fx-cursor: hand;"/>
+
+                <Hyperlink text="Проблемы со входом?" onAction="#handleForgotPassword"
+                           style="-fx-text-fill: #bdc3c7; -fx-font-size: 13px; -fx-border-color: transparent; -fx-underline: true;"/>
+            </VBox>
+
+        </VBox>
+    </VBox>
+
+</GridPane>

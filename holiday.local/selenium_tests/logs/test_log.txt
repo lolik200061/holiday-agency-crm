@@ -1,0 +1,120 @@
+2026-05-17 13:37:07 - INFO - WebDriver создан: chrome, headless=True
+2026-05-17 13:37:11 - INFO - Начинаем заполнение формы заказа...
+2026-05-17 13:37:22 - ERROR - Элемент не найден: id=event_date
+2026-05-17 13:37:22 - ERROR - Ошибка при вводе текста: Message: 
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff661bd1e35+2e8d45]
+	chromedriver!GetHandleVerifier [0x7ff6618fe6c0+155d0]
+	chromedriver!(No symbol) [0x7ff66164d57d]
+	chromedriver!(No symbol) [0x7ff6616a767e]
+	chromedriver!(No symbol) [0x7ff6616a798c]
+	chromedriver!(No symbol) [0x7ff6616f80c7]
+	chromedriver!(No symbol) [0x7ff6616f4c63]
+	chromedriver!(No symbol) [0x7ff661699d58]
+	chromedriver!(No symbol) [0x7ff66169ac43]
+	chromedriver!GetHandleVerifier [0x7ff661bfdab9+3149c9]
+	chromedriver!GetHandleVerifier [0x7ff661bf802b+30ef3b]
+	chromedriver!GetHandleVerifier [0x7ff661c1c872+333782]
+	chromedriver!GetHandleVerifier [0x7ff66191b785+32695]
+	chromedriver!GetHandleVerifier [0x7ff6619242bc+3b1cc]
+	chromedriver!GetHandleVerifier [0x7ff661907f24+1ee34]
+	chromedriver!GetHandleVerifier [0x7ff6619080b4+1efc4]
+	chromedriver!GetHandleVerifier [0x7ff6618ebf27+2e37]
+	KERNEL32!BaseThreadInitThunk [0x7ffc24d27374+14]
+	ntdll!RtlUserThreadStart [0x7ffc2613cc91+21]
+
+2026-05-17 13:37:25 - INFO - WebDriver закрыт
+2026-05-17 14:27:10 - INFO - WebDriver создан: chrome, headless=False
+2026-05-17 14:27:14 - INFO - Начинаем заполнение формы заказа...
+2026-05-17 14:27:25 - ERROR - Элемент не найден: name=event_datetime
+2026-05-17 14:27:25 - ERROR - Ошибка при вводе текста: Message: 
+Stacktrace:
+	chromedriver!GetHandleVerifier [0x7ff661bd1e35+2e8d45]
+	chromedriver!GetHandleVerifier [0x7ff6618fe6c0+155d0]
+	chromedriver!(No symbol) [0x7ff66164d57d]
+	chromedriver!(No symbol) [0x7ff6616a767e]
+	chromedriver!(No symbol) [0x7ff6616a798c]
+	chromedriver!(No symbol) [0x7ff6616f80c7]
+	chromedriver!(No symbol) [0x7ff6616f4c63]
+	chromedriver!(No symbol) [0x7ff661699d58]
+	chromedriver!(No symbol) [0x7ff66169ac43]
+	chromedriver!GetHandleVerifier [0x7ff661bfdab9+3149c9]
+	chromedriver!GetHandleVerifier [0x7ff661bf802b+30ef3b]
+	chromedriver!GetHandleVerifier [0x7ff661c1c872+333782]
+	chromedriver!GetHandleVerifier [0x7ff66191b785+32695]
+	chromedriver!GetHandleVerifier [0x7ff6619242bc+3b1cc]
+	chromedriver!GetHandleVerifier [0x7ff661907f24+1ee34]
+	chromedriver!GetHandleVerifier [0x7ff6619080b4+1efc4]
+	chromedriver!GetHandleVerifier [0x7ff6618ebf27+2e37]
+	KERNEL32!BaseThreadInitThunk [0x7ffc24d27374+14]
+	ntdll!RtlUserThreadStart [0x7ffc2613cc91+21]
+
+2026-05-17 14:27:28 - INFO - WebDriver закрыт
+2026-05-17 14:42:23 - INFO - WebDriver создан: chrome, headless=False
+2026-05-17 14:42:28 - INFO - WebDriver закрыт
+2026-05-17 14:52:33 - INFO - WebDriver создан: chrome, headless=False
+2026-05-17 14:52:39 - INFO - Начинаем заполнение формы заказа...
+2026-05-17 14:52:39 - DEBUG - Элемент найден: name=event_datetime
+2026-05-17 14:52:39 - INFO - Введен текст в name=event_datetime: 2026-05-20...
+2026-05-17 14:52:39 - DEBUG - Элемент найден: name=participants_count
+2026-05-17 14:52:39 - INFO - Введен текст в name=participants_count: 10...
+2026-05-17 14:52:39 - INFO - Клик по элементу: name=checkout
+2026-05-17 14:52:39 - INFO - Кнопка 'Оформить заказ' нажата
+2026-05-17 14:52:46 - WARNING - Элемент не стал видимым: css selector=.alert-success
+2026-05-17 14:52:50 - INFO - WebDriver закрыт
+2026-05-17 15:01:33 - INFO - WebDriver создан: chrome, headless=False
+2026-05-17 15:01:40 - INFO - Начинаем заполнение формы заказа...
+2026-05-17 15:01:40 - DEBUG - Элемент найден: name=event_datetime
+2026-05-17 15:01:40 - DEBUG - Элемент найден: name=participants_count
+2026-05-17 15:01:40 - INFO - Введен текст в name=participants_count: 10...
+2026-05-17 15:01:40 - INFO - Клик по элементу: name=checkout
+2026-05-17 15:01:40 - INFO - Кнопка 'Оформить заказ' нажата
+2026-05-17 15:01:46 - WARNING - Элемент не стал видимым: css selector=.alert-success
+2026-05-17 15:01:49 - INFO - WebDriver закрыт
+2026-05-17 15:21:18 - INFO - WebDriver создан: chrome, headless=False
+2026-05-17 15:21:24 - INFO - Начинаем заполнение формы заказа...
+2026-05-17 15:21:24 - DEBUG - Элемент найден: name=event_datetime
+2026-05-17 15:21:24 - DEBUG - Элемент найден: name=participants_count
+2026-05-17 15:21:24 - INFO - Клик по элементу: name=checkout
+2026-05-17 15:21:24 - INFO - Кнопка 'Оформить заказ' нажата
+2026-05-17 15:21:32 - INFO - WebDriver закрыт
+2026-05-19 13:27:14 - INFO - WebDriver создан: chrome, headless=False
+2026-05-19 13:27:26 - INFO - Начинаем заполнение формы заказа...
+2026-05-19 13:27:37 - ERROR - Элемент не найден: name=event_datetime
+2026-05-19 13:27:39 - INFO - WebDriver закрыт
+2026-05-19 13:28:12 - INFO - WebDriver создан: chrome, headless=False
+2026-05-19 13:28:24 - INFO - Начинаем заполнение формы заказа...
+2026-05-19 13:28:24 - DEBUG - Элемент найден: name=event_datetime
+2026-05-19 13:28:24 - DEBUG - Элемент найден: name=participants_count
+2026-05-19 13:28:24 - INFO - Клик по элементу: name=checkout
+2026-05-19 13:28:24 - INFO - Кнопка 'Оформить заказ' нажата
+2026-05-19 13:28:28 - INFO - WebDriver закрыт
+2026-05-19 13:36:17 - INFO - WebDriver создан: chrome, headless=False
+2026-05-19 13:36:29 - INFO - Начинаем заполнение формы заказа...
+2026-05-19 13:36:29 - DEBUG - Элемент найден: name=event_datetime
+2026-05-19 13:36:29 - DEBUG - Элемент найден: name=participants_count
+2026-05-19 13:36:29 - INFO - Клик по элементу: name=checkout
+2026-05-19 13:36:29 - INFO - Кнопка 'Оформить заказ' нажата
+2026-05-19 13:36:33 - INFO - WebDriver закрыт
+2026-05-19 13:42:10 - INFO - WebDriver создан: chrome, headless=False
+2026-05-19 13:42:21 - INFO - Начинаем заполнение формы заказа...
+2026-05-19 13:42:21 - DEBUG - Элемент найден: name=event_datetime
+2026-05-19 13:42:21 - DEBUG - Элемент найден: name=participants_count
+2026-05-19 13:42:21 - INFO - Клик по элементу: name=checkout
+2026-05-19 13:42:21 - INFO - Кнопка 'Оформить заказ' нажата
+2026-05-19 13:42:27 - WARNING - Элемент не стал видимым: css selector=.alert-success
+2026-05-19 13:42:30 - INFO - WebDriver закрыт
+2026-05-19 13:57:04 - INFO - WebDriver создан: chrome, headless=False
+2026-05-19 13:57:16 - INFO - Начинаем заполнение формы заказа...
+2026-05-19 13:57:16 - DEBUG - Элемент найден: name=event_datetime
+2026-05-19 13:57:16 - DEBUG - Элемент найден: name=participants_count
+2026-05-19 13:57:16 - DEBUG - Элемент найден: name=checkout
+2026-05-19 13:57:16 - INFO - Кнопка 'Оформить заказ' нажата (через JS)
+2026-05-19 13:57:20 - INFO - WebDriver закрыт
+2026-05-19 14:03:12 - INFO - WebDriver создан: chrome, headless=False
+2026-05-19 14:03:24 - INFO - Начинаем заполнение формы заказа...
+2026-05-19 14:03:24 - DEBUG - Элемент найден: name=event_datetime
+2026-05-19 14:03:24 - DEBUG - Элемент найден: name=participants_count
+2026-05-19 14:03:24 - DEBUG - Элемент найден: name=checkout
+2026-05-19 14:03:24 - INFO - Кнопка 'Оформить заказ' нажата (через JS)
+2026-05-19 14:03:28 - INFO - WebDriver закрыт

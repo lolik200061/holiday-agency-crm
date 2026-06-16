@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #fdfdfd;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.holiday_management.controller.EventDialogController">
+    <VBox spacing="15" style="-fx-padding: 25; -fx-background-color: #fdfdfd;">
+
+        <Label text="Карточка программы" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 0 0 10 0;"/>
+
+        <VBox spacing="5">
+            <Label text="Название программы *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+            <TextField fx:id="titleField" promptText="Например: Шоу мыльных пузырей" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+        </VBox>
+
+        <HBox spacing="15">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Длительность (мин) *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                <TextField fx:id="durationField" promptText="60" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Стоимость (руб) *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                <TextField fx:id="priceField" promptText="5000" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Возраст *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                <ComboBox fx:id="ageCombo" maxWidth="Infinity" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="5">
+            <Label text="Фотография" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+            <HBox spacing="10">
+                <TextField fx:id="photoField" editable="false" promptText="Файл не выбран" HBox.hgrow="ALWAYS" style="-fx-pref-height: 40; -fx-font-size: 14px;"/>
+                <Button text="Выбрать..." onAction="#handleSelectImage" style="-fx-background-color: #bdc3c7; -fx-text-fill: #2c3e50; -fx-pref-height: 40; -fx-cursor: hand; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Описание программы *" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+            <TextArea fx:id="descArea" prefRowCount="3" wrapText="true" promptText="Опишите, что входит в эту программу..." style="-fx-font-size: 14px;"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 15 0 0 0;">
+            <Button text="Отмена" onAction="#handleCancel" style="-fx-background-color: #ecf0f1; -fx-text-fill: #2c3e50; -fx-pref-height: 40; -fx-pref-width: 100; -fx-cursor: hand;"/>
+            <Button text="Сохранить" onAction="#handleSave" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-pref-height: 40; -fx-pref-width: 120; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</ScrollPane>
